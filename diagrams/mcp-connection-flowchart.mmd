@@ -1,0 +1,71 @@
+```mermaid
+flowchart TD
+    Start([🚀 Start Application]) --> LoadConfig{📋 Load Configuration}
+    
+    LoadConfig --> |Success| InitMCP[🔌 Initialize MCPApp]
+    LoadConfig --> |Error| ConfigError([❌ Configuration Error])
+    
+    InitMCP --> ConnectServers[🛠️ Connect MCP Servers]
+    
+    ConnectServers --> FetchCheck{🌐 Fetch Server?}
+    ConnectServers --> FSCheck{📁 Filesystem Server?}
+    ConnectServers --> ExcelCheck{📊 Excel Server?}
+    
+    FetchCheck --> |Connected| FetchReady[✅ Fetch Ready]
+    FetchCheck --> |Failed| FetchError[❌ Fetch Error]
+    
+    FSCheck --> |Connected| FSReady[✅ Filesystem Ready]
+    FSCheck --> |Failed| FSError[❌ Filesystem Error]
+    
+    ExcelCheck --> |Connected| ExcelReady[✅ Excel Ready]
+    ExcelCheck --> |Failed| ExcelError[❌ Excel Error]
+    
+    FetchReady --> CreateContext[📋 Create MCP Context]
+    FSReady --> CreateContext
+    ExcelReady --> CreateContext
+    
+    CreateContext --> InitOrchestrator[🤖 Initialize Deep Orchestrator]
+    InitOrchestrator --> ConfigureAgents[👤 Configure AI Agents]
+    
+    ConfigureAgents --> PortfolioLoop{🔄 For Each Stock in Portfolio}
+    
+    PortfolioLoop --> |Next Stock| StockAnalysis[🔍 Analyze Stock]
+    PortfolioLoop --> |Complete| GenerateReports[📊 Generate Reports]
+    
+    StockAnalysis --> FetchData[🌐 Fetch Financial Data]
+    FetchData --> FetchNews[🗞️ Fetch News & Events]
+    FetchNews --> SaveResults[💾 Save Analysis Results]
+    SaveResults --> PortfolioLoop
+    
+    GenerateReports --> CreateExcel[📈 Create Excel Reports]
+    CreateExcel --> SaveReports[💾 Save Report Files]
+    SaveReports --> Cleanup[🧹 Cleanup Resources]
+    
+    Cleanup --> Success([✅ Analysis Complete])
+    
+    %% Error Handling
+    FetchError --> PartialMode{⚠️ Continue with Limited Data?}
+    FSError --> FatalError([🚫 Fatal Error - Cannot Save Results])
+    ExcelError --> NoReports{📋 Continue without Excel Reports?}
+    
+    PartialMode --> |Yes| CreateContext
+    PartialMode --> |No| Abort([❌ Analysis Aborted])
+    
+    NoReports --> |Yes| PortfolioLoop
+    NoReports --> |No| Abort
+    
+    %% Styling
+    classDef startEnd fill:#c8e6c9,stroke:#4caf50,stroke-width:3px
+    classDef process fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px
+    classDef decision fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef success fill:#e8f5e8,stroke:#4caf50,stroke-width:2px
+    classDef error fill:#ffebee,stroke:#f44336,stroke-width:2px
+    classDef warning fill:#fff8e1,stroke:#ffc107,stroke-width:2px
+    
+    class Start,Success startEnd
+    class InitMCP,ConnectServers,CreateContext,InitOrchestrator,ConfigureAgents,StockAnalysis,FetchData,FetchNews,SaveResults,GenerateReports,CreateExcel,SaveReports,Cleanup process
+    class LoadConfig,FetchCheck,FSCheck,ExcelCheck,PortfolioLoop,PartialMode,NoReports decision
+    class FetchReady,FSReady,ExcelReady success
+    class ConfigError,FetchError,FSError,ExcelError,FatalError,Abort error
+    class PartialMode,NoReports warning
+```

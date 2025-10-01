@@ -1,0 +1,90 @@
+```mermaid
+graph LR
+    subgraph "📱 User Interface"
+        UI[Smart Portfolio UI]
+        Demo[Demo Script]
+    end
+    
+    subgraph "🔧 Configuration Layer"
+        Config[mcp_agent.config.yaml]
+        Portfolio[portfolio_config.json]
+        Secrets[mcp_agent.secrets.yaml]
+    end
+    
+    subgraph "🧠 Application Core"
+        App[Smart Portfolio App]
+        Main[finance_deep_search/main.py]
+        
+        subgraph "🔌 MCP Framework"
+            MCPApp[MCPApp Instance]
+            Context[MCP Context]
+            Logger[MCP Logger]
+        end
+        
+        subgraph "🤖 AI Agents"
+            Orchestrator[Deep Orchestrator]
+            ExcelAgent[Excel Agent]
+        end
+    end
+    
+    subgraph "🛠️ MCP Server Layer"
+        FetchSrv[🌐 Fetch Server<br/>Web Data Retrieval]
+        FileSrv[📁 Filesystem Server<br/>File Operations]
+        ExcelSrv[📊 Excel Server<br/>Report Generation]
+    end
+    
+    subgraph "🌍 External Resources"
+        WebAPIs[📈 Financial APIs<br/>🗞️ News Sources]
+        Files[💾 Local Files<br/>📋 Config Files]
+        Reports[📊 Excel Reports<br/>📄 Analysis Files]
+    end
+    
+    %% User Interface Connections
+    UI --> App
+    Demo --> Main
+    
+    %% Configuration Connections  
+    Config -.-> MCPApp
+    Portfolio -.-> App
+    Secrets -.-> MCPApp
+    
+    %% Application Flow
+    App --> Main
+    Main --> MCPApp
+    MCPApp --> Context
+    MCPApp --> Logger
+    Context --> Orchestrator
+    Context --> ExcelAgent
+    
+    %% MCP Server Connections
+    MCPApp --> FetchSrv
+    MCPApp --> FileSrv
+    MCPApp --> ExcelSrv
+    
+    %% Agent to Server Connections
+    Orchestrator --> FetchSrv
+    Orchestrator --> FileSrv
+    ExcelAgent --> ExcelSrv
+    
+    %% External Resource Connections
+    FetchSrv <--> WebAPIs
+    FileSrv <--> Files
+    ExcelSrv --> Reports
+    
+    %% Styling
+    classDef ui fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef config fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef core fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef mcp fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef agents fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef servers fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+    classDef external fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    
+    class UI,Demo ui
+    class Config,Portfolio,Secrets config
+    class App,Main core
+    class MCPApp,Context,Logger mcp
+    class Orchestrator,ExcelAgent agents
+    class FetchSrv,FileSrv,ExcelSrv servers
+    class WebAPIs,Files,Reports external
+```

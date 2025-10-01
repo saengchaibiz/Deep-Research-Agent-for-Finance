@@ -1,0 +1,99 @@
+{
+  "portfolio_info": {
+    "fund_name": "Tech Growth Fund",
+    "fund_manager": "AI Investment Management",
+    "inception_date": "2020-01-01",
+    "aum": 500000000,
+    "benchmark": "NASDAQ-100",
+    "investment_strategy": "Growth-oriented technology companies",
+    "rebalance_frequency": "Quarterly",
+    "last_rebalance": "2025-06-30",
+    
+    "current_holdings": {
+      "AAPL": {
+        "weight": 22.5,
+        "shares": 125000,
+        "avg_cost": 150.25,
+        "current_price": 175.50,
+        "sector": "Technology",
+        "market_cap": "2.8T"
+      },
+      "MSFT": {
+        "weight": 20.0,
+        "shares": 98000,
+        "avg_cost": 285.75,
+        "current_price": 310.25,
+        "sector": "Technology",
+        "market_cap": "2.3T"
+      },
+      "GOOGL": {
+        "weight": 18.0,
+        "shares": 45000,
+        "avg_cost": 125.80,
+        "current_price": 138.90,
+        "sector": "Communication Services",
+        "market_cap": "1.7T"
+      },
+      "META": {
+        "weight": 15.5,
+        "shares": 87000,
+        "avg_cost": 320.45,
+        "current_price": 298.75,
+        "sector": "Communication Services",
+        "market_cap": "760B"
+      },
+      "AMZN": {
+        "weight": 14.0,
+        "shares": 52000,
+        "avg_cost": 145.30,
+        "current_price": 142.80,
+        "sector": "Consumer Discretionary",
+        "market_cap": "1.5T"
+      }
+    },
+    
+    "target_allocations": {
+      "AAPL": 20.0,
+      "MSFT": 20.0,
+      "GOOGL": 20.0,
+      "META": 20.0,
+      "AMZN": 20.0
+    },
+    
+    "rebalance_threshold": 5.0,
+    "max_position_drift": 10.0,
+    
+    "constraints": {
+      "max_single_position": 25.0,
+      "min_single_position": 10.0,
+      "max_sector_concentration": 60.0,
+      "max_annual_turnover": 50.0,
+      "min_market_cap": 100000000000,
+      "max_tracking_error": 5.0
+    },
+    
+    "risk_parameters": {
+      "target_volatility": 18.0,
+      "max_drawdown_limit": 25.0,
+      "var_95_limit": 15.0,
+      "beta_target": 1.1,
+      "correlation_limit": 0.8
+    },
+    
+    "trading_parameters": {
+      "max_trade_size": 50000000,
+      "min_trade_size": 1000000,
+      "transaction_cost_bps": 5,
+      "market_impact_threshold": 0.1,
+      "execution_time_limit": 5
+    },
+    
+    "reporting_requirements": {
+      "generate_attribution": true,
+      "generate_risk_report": true,
+      "generate_compliance_report": true,
+      "generate_performance_report": true,
+      "send_notifications": true
+    }
+  }
+}

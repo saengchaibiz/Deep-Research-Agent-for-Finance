@@ -1,0 +1,81 @@
+```mermaid
+flowchart TD
+    Start([🚀 Smart Portfolio Rebalancing<br/>Application Start]) --> LoadConfig[📋 Load Portfolio Configuration]
+    
+    LoadConfig --> ValidateConfig{✅ Validate Configuration}
+    ValidateConfig --> |Invalid| ConfigError([❌ Configuration Error])
+    ValidateConfig --> |Valid| DisplayPortfolio[📊 Display Current Portfolio]
+    
+    DisplayPortfolio --> CheckDrift{📈 Check Allocation Drift}
+    CheckDrift --> |Drift < 5%| NoRebalance([✅ No Rebalancing Needed])
+    CheckDrift --> |Drift ≥ 5%| StartAnalysis[🔍 Start Deep Analysis]
+    
+    StartAnalysis --> InitMCP[🔌 Initialize MCP Connection]
+    InitMCP --> CreateProgress[📊 Create Progress Display]
+    
+    CreateProgress --> PortfolioLoop{🔄 For Each Stock in Portfolio}
+    PortfolioLoop --> |Next Stock| StockAnalysis[🧠 Deep Stock Analysis]
+    PortfolioLoop --> |All Done| CompileResults[📋 Compile All Results]
+    
+    subgraph "🔍 Individual Stock Analysis"
+        StockAnalysis --> FetchFinancial[📈 Fetch Financial Data]
+        FetchFinancial --> FetchNews[🗞️ Fetch News & Events]  
+        FetchNews --> FetchRisk[⚡ Calculate Risk Metrics]
+        FetchRisk --> AIAnalysis[🤖 AI-Powered Analysis]
+        AIAnalysis --> SaveStockResult[💾 Save Stock Analysis]
+        SaveStockResult --> UpdateProgress[📊 Update Progress Bar]
+        UpdateProgress --> PortfolioLoop
+    end
+    
+    CompileResults --> PortfolioOptimization[🎯 Portfolio Optimization]
+    
+    subgraph "🎯 Optimization Engine"
+        PortfolioOptimization --> CalculateTargets[📐 Calculate Target Allocations]
+        CalculateTargets --> GenerateTrades[💰 Generate Trade Recommendations]
+        GenerateTrades --> RiskAssessment[⚖️ Risk Assessment]
+        RiskAssessment --> ComplianceCheck[✅ Compliance Check]
+    end
+    
+    ComplianceCheck --> ValidateTrades{✅ Validate Trades}
+    ValidateTrades --> |Failed| AdjustTrades[🔧 Adjust Recommendations]
+    AdjustTrades --> ComplianceCheck
+    ValidateTrades --> |Passed| GenerateReports[📊 Generate Reports]
+    
+    subgraph "📊 Report Generation"
+        GenerateReports --> CreateSummary[📋 Executive Summary]
+        CreateSummary --> CreateTradeList[💰 Trade Instructions]
+        CreateTradeList --> CreateRiskReport[⚡ Risk Analysis Report]
+        CreateRiskReport --> CreateExcelReport[📈 Excel Dashboard]
+    end
+    
+    CreateExcelReport --> DisplayResults[🎉 Display Final Results]
+    DisplayResults --> UserDecision{👤 User Decision}
+    
+    UserDecision --> |Execute Trades| ExecuteTrades[💸 Execute Trade Instructions]
+    UserDecision --> |Save Only| SaveReports[💾 Save Reports Only]
+    UserDecision --> |Recalculate| ModifyParameters[🔧 Modify Parameters]
+    
+    ModifyParameters --> PortfolioOptimization
+    ExecuteTrades --> UpdatePortfolio[📊 Update Portfolio Holdings]
+    UpdatePortfolio --> Success([🏆 Rebalancing Complete])
+    SaveReports --> Success
+    
+    %% Styling
+    classDef startEnd fill:#c8e6c9,stroke:#4caf50,stroke-width:3px
+    classDef process fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px
+    classDef decision fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    classDef analysis fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
+    classDef optimization fill:#e8f5e8,stroke:#4caf50,stroke-width:2px
+    classDef reports fill:#fff8e1,stroke:#ffc107,stroke-width:2px
+    classDef error fill:#ffebee,stroke:#f44336,stroke-width:2px
+    classDef success fill:#e8f5e8,stroke:#4caf50,stroke-width:3px
+    
+    class Start,Success startEnd
+    class LoadConfig,DisplayPortfolio,InitMCP,CreateProgress,CompileResults,CreateSummary,CreateTradeList,CreateRiskReport,CreateExcelReport,DisplayResults,SaveReports,UpdatePortfolio process
+    class ValidateConfig,CheckDrift,PortfolioLoop,ValidateTrades,UserDecision decision
+    class StockAnalysis,FetchFinancial,FetchNews,FetchRisk,AIAnalysis,SaveStockResult,UpdateProgress analysis
+    class PortfolioOptimization,CalculateTargets,GenerateTrades,RiskAssessment,ComplianceCheck,AdjustTrades optimization
+    class GenerateReports reports
+    class ConfigError,NoRebalance error
+    class ExecuteTrades,ModifyParameters success
+```

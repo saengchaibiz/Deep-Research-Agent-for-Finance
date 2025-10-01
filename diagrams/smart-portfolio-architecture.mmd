@@ -1,0 +1,112 @@
+```mermaid
+graph TB
+    subgraph "📱 User Interface Layer"
+        UI[Portfolio Dashboard UI]
+        Demo[Competition Demo]
+        CLI[Command Line Interface]
+    end
+    
+    subgraph "🧠 Smart Portfolio Core"
+        App[Smart Portfolio App]
+        Config[Portfolio Configuration]
+        Analysis[Portfolio Analysis Engine]
+        
+        subgraph "📊 Analysis Components"
+            Drift[Allocation Drift Calculator]
+            Risk[Risk Assessment Engine] 
+            Opt[Portfolio Optimizer]
+            Trade[Trade Generator]
+            Compliance[Compliance Checker]
+        end
+    end
+    
+    subgraph "🔌 MCP Integration Layer"
+        MCPApp[MCP Application Context]
+        
+        subgraph "🤖 AI Agents"
+            StockAgent[Stock Analysis Agent]
+            ExcelAgent[Report Generation Agent]
+            OptAgent[Optimization Agent]
+        end
+    end
+    
+    subgraph "🛠️ MCP Servers"
+        FetchSrv[🌐 Financial Data Server<br/>• Stock prices<br/>• Market news<br/>• Economic indicators]
+        FileSrv[📁 Filesystem Server<br/>• Save analyses<br/>• Load configs<br/>• Store reports]
+        ExcelSrv[📊 Excel Server<br/>• Dashboard creation<br/>• Report formatting<br/>• Chart generation]
+    end
+    
+    subgraph "📈 Data Sources"
+        Financial[📊 Financial APIs<br/>• Yahoo Finance<br/>• Alpha Vantage<br/>• Bloomberg]
+        News[🗞️ News Sources<br/>• Financial news<br/>• Market events<br/>• Company updates]
+        Market[📉 Market Data<br/>• Real-time prices<br/>• Historical data<br/>• Volatility metrics]
+    end
+    
+    subgraph "💾 Output & Storage"
+        Reports[📊 Excel Reports<br/>• Executive summary<br/>• Trade instructions<br/>• Risk analysis]
+        Files[📁 Analysis Files<br/>• Individual stock analysis<br/>• Portfolio metrics<br/>• Compliance reports]
+        Logs[📋 Execution Logs<br/>• Analysis timeline<br/>• Error tracking<br/>• Performance metrics]
+    end
+    
+    %% User Interface Connections
+    UI --> App
+    Demo --> App
+    CLI --> App
+    
+    %% Core Application Flow
+    App --> Config
+    App --> Analysis
+    Analysis --> Drift
+    Analysis --> Risk
+    Analysis --> Opt
+    Analysis --> Trade
+    Analysis --> Compliance
+    
+    %% MCP Integration
+    App --> MCPApp
+    MCPApp --> StockAgent
+    MCPApp --> ExcelAgent
+    MCPApp --> OptAgent
+    
+    %% Agent to Server Connections
+    StockAgent --> FetchSrv
+    StockAgent --> FileSrv
+    ExcelAgent --> ExcelSrv
+    ExcelAgent --> FileSrv
+    OptAgent --> FetchSrv
+    OptAgent --> FileSrv
+    
+    %% Server to Data Source Connections
+    FetchSrv --> Financial
+    FetchSrv --> News
+    FetchSrv --> Market
+    
+    %% Output Connections
+    FileSrv --> Files
+    FileSrv --> Logs
+    ExcelSrv --> Reports
+    
+    %% Feedback Loops
+    Risk -.-> Opt
+    Compliance -.-> Trade
+    Trade -.-> Risk
+    
+    %% Styling
+    classDef ui fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef core fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef analysis fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef mcp fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef agents fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+    classDef servers fill:#fff8e1,stroke:#ffc107,stroke-width:2px
+    classDef data fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    classDef output fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    
+    class UI,Demo,CLI ui
+    class App,Config,Analysis core
+    class Drift,Risk,Opt,Trade,Compliance analysis
+    class MCPApp mcp
+    class StockAgent,ExcelAgent,OptAgent agents
+    class FetchSrv,FileSrv,ExcelSrv servers
+    class Financial,News,Market data
+    class Reports,Files,Logs output
+```

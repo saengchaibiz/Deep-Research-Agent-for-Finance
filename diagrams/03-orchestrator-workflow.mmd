@@ -1,0 +1,24 @@
+graph TD
+    A[🎯 Objective Input] --> B[📋 Plan Development]
+    B --> C[📝 Task Queue Creation]
+    C --> D[🔄 Execution Phase]
+    
+    D --> E[📊 Step Execution]
+    E --> F[🤖 Agent Creation/Cache]
+    F --> G[🔍 Task Processing]
+    G --> H[💾 Memory Update]
+    H --> I[📈 Progress Tracking]
+    
+    I --> J{Step Complete?}
+    J -->|No| E
+    J -->|Yes| K[✅ Verification]
+    
+    K --> L{Objective Met?}
+    L -->|No| M[🔄 Replan]
+    L -->|Yes| N[🎉 Success]
+    
+    M --> B
+    
+    style A fill:#ffebee
+    style N fill:#e8f5e8
+    style M fill:#fff3e0

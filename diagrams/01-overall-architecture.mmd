@@ -1,0 +1,17 @@
+graph TB
+    A[🚀 Application Start] --> B[📝 Input Processing]
+    B --> C[⚙️ Configuration Setup]
+    C --> D[🔧 MCP Servers Initialization]
+    D --> E[🎯 Deep Orchestrator Setup]
+    E --> F[📋 Research Planning]
+    F --> G[🔄 Execution Loop]
+    G --> H[✅ Verification]
+    H --> I{Objective Met?}
+    I -->|No| J[🔄 Replan & Retry]
+    I -->|Yes| K[📊 Excel Generation]
+    K --> L[📈 Final Report]
+    J --> G
+    
+    style A fill:#e1f5fe
+    style L fill:#c8e6c9
+    style I fill:#fff3e0

@@ -1,0 +1,69 @@
+graph TB
+    subgraph "🖥️ User Interface Layer"
+        A[👤 User Input<br/>--ticker META<br/>--output-path ./output]
+        B[📊 Real-time Dashboard<br/>Progress Monitor]
+        C[📈 Results Display<br/>Reports & Analytics]
+    end
+    
+    subgraph "🧠 AI Orchestration Layer"
+        D[🎯 Deep Orchestrator<br/>Workflow Manager]
+        E[🤖 Agent Factory<br/>Dynamic Agent Creation]
+        F[💾 Memory System<br/>Knowledge Management]
+        G[⚙️ Policy Engine<br/>Execution Control]
+    end
+    
+    subgraph "🔌 Integration Layer"
+        H[📡 MCP Protocol<br/>Model Context Protocol]
+        I[🌐 Fetch Server<br/>Web Data Collection]
+        J[📁 Filesystem Server<br/>File Operations]
+        K[📊 Excel Server<br/>Report Generation]
+    end
+    
+    subgraph "🔗 External Services"
+        L[🏛️ SEC EDGAR<br/>Regulatory Filings]
+        M[📰 Financial Media<br/>News & Analysis]
+        N[📈 Earnings Calls<br/>Transcripts]
+        O[🏦 Analyst Reports<br/>Street Consensus]
+    end
+    
+    subgraph "🤖 AI Models Layer"
+        P[🧠 OpenAI GPT-4<br/>Primary LLM]
+        Q[🔄 Anthropic Claude<br/>Alternative LLM]
+        R[🏠 Ollama Local<br/>On-premise Models]
+    end
+    
+    subgraph "💾 Data Layer"
+        S[📂 Local Storage<br/>Files & Cache]
+        T[📊 Excel Output<br/>Financial Reports]
+        U[📝 Research Logs<br/>Execution History]
+    end
+    
+    A --> D
+    B <--> D
+    D --> C
+    
+    D <--> E
+    D <--> F
+    D <--> G
+    
+    D <--> H
+    H <--> I
+    H <--> J
+    H <--> K
+    
+    I <--> L
+    I <--> M
+    I <--> N
+    I <--> O
+    
+    D <--> P
+    D <--> Q
+    D <--> R
+    
+    K --> S
+    K --> T
+    D --> U
+    
+    style D fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style H fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    style P fill:#fff3e0,stroke:#e65100,stroke-width:2px

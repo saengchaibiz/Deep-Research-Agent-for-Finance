@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant User
+    participant MainApp
+    participant Config
+    participant MCPServers
+    participant Orchestrator
+
+    User->>MainApp: python main.py --ticker META --output-path ./output
+    MainApp->>Config: Load mcp_agent.config.yaml
+    MainApp->>Config: Load mcp_agent.secrets.yaml
+    MainApp->>MCPServers: Initialize (fetch, filesystem, excel)
+    MainApp->>Orchestrator: Create DeepOrchestrator
+    Note over Orchestrator: Budget, Policy, Context Config

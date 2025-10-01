@@ -1,0 +1,111 @@
+```mermaid
+stateDiagram-v2
+    [*] --> Loading : Start Application
+    
+    Loading --> ConfigValidation : Load portfolio_config.json
+    ConfigValidation --> ConfigError : Invalid configuration
+    ConfigValidation --> PortfolioDisplay : Valid configuration
+    
+    ConfigError --> [*] : Exit with error
+    
+    PortfolioDisplay --> DriftCheck : Display current holdings
+    DriftCheck --> NoAction : Drift < 5%
+    DriftCheck --> InitializeAnalysis : Drift ≥ 5%
+    
+    NoAction --> [*] : No rebalancing needed
+    
+    InitializeAnalysis --> MCPConnection : Setup analysis environment
+    MCPConnection --> ConnectionError : MCP servers unavailable
+    MCPConnection --> StockAnalysis : All servers connected
+    
+    ConnectionError --> PartialMode : Continue with limited functionality
+    ConnectionError --> [*] : Exit if critical servers unavailable
+    
+    PartialMode --> StockAnalysis : Proceed with available servers
+    
+    state StockAnalysis {
+        [*] --> FetchingData
+        FetchingData --> ProcessingData : Data retrieved
+        ProcessingData --> AIAnalysis : Process financial metrics
+        AIAnalysis --> StockComplete : Analysis complete
+        StockComplete --> FetchingData : Next stock
+        StockComplete --> [*] : All stocks analyzed
+    }
+    
+    StockAnalysis --> OptimizationEngine : Individual analyses complete
+    
+    state OptimizationEngine {
+        [*] --> CalculatingTargets
+        CalculatingTargets --> GeneratingTrades : Target allocations set
+        GeneratingTrades --> RiskAssessment : Trade list created
+        RiskAssessment --> ComplianceCheck : Risk calculated
+        ComplianceCheck --> TradeAdjustment : Compliance issues found
+        ComplianceCheck --> OptimizationComplete : All checks passed
+        TradeAdjustment --> GeneratingTrades : Adjust trades
+        OptimizationComplete --> [*]
+    }
+    
+    OptimizationEngine --> ReportGeneration : Optimization complete
+    
+    state ReportGeneration {
+        [*] --> CreatingExcel
+        CreatingExcel --> GeneratingSummary : Excel dashboard ready
+        GeneratingSummary --> PreparingTrades : Executive summary done
+        PreparingTrades --> ReportsReady : Trade instructions prepared
+        ReportsReady --> [*]
+    }
+    
+    ReportGeneration --> UserDecision : Reports generated
+    
+    state UserDecision {
+        [*] --> AwaitingInput
+        AwaitingInput --> ExecuteTrades : User chooses execute
+        AwaitingInput --> SaveOnly : User chooses save
+        AwaitingInput --> ModifyParams : User requests changes
+    }
+    
+    ExecuteTrades --> UpdatingPortfolio : Execute trade instructions
+    UpdatingPortfolio --> Success : Portfolio updated
+    
+    SaveOnly --> Success : Reports saved
+    
+    ModifyParams --> OptimizationEngine : Recalculate with new parameters
+    
+    Success --> [*] : Process complete
+    
+    %% Error states and recovery
+    state ErrorHandling {
+        [*] --> DataError
+        DataError --> RetryFetch : Retry data retrieval
+        DataError --> ContinuePartial : Continue with available data
+        RetryFetch --> StockAnalysis : Retry successful
+        RetryFetch --> ContinuePartial : Max retries exceeded
+        ContinuePartial --> OptimizationEngine : Proceed with partial data
+    }
+    
+    StockAnalysis --> ErrorHandling : Data retrieval error
+    ErrorHandling --> StockAnalysis : Error resolved
+    
+    %% Notes and styling
+    note right of DriftCheck
+        Drift calculation:
+        • Compare current vs target allocations
+        • Calculate total portfolio drift
+        • Trigger threshold: 5%
+    end note
+    
+    note right of OptimizationEngine
+        Optimization considers:
+        • Risk-adjusted returns
+        • Correlation matrices
+        • Regulatory constraints
+        • Transaction costs
+    end note
+    
+    note right of UserDecision
+        User options:
+        • Execute: Apply trades immediately
+        • Save: Store recommendations only
+        • Modify: Adjust parameters and recalculate
+    end note
+```

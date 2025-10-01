@@ -1,0 +1,58 @@
+```mermaid
+sequenceDiagram
+    participant App as 🏗️ Smart Portfolio App
+    participant Main as 🧠 finance_deep_search/main.py
+    participant MCP as 🔌 MCPApp
+    participant Ctx as 📋 MCP Context
+    participant Orch as 🤖 Deep Orchestrator
+    participant Agent as 👤 Excel Agent
+    participant Fetch as 🌐 Fetch Server
+    participant FS as 📁 Filesystem Server
+    participant Excel as 📊 Excel Server
+    
+    Note over App,Excel: 🚀 MCP Connection Initialization
+    
+    App->>Main: analyze_stock(ticker, output_path)
+    Main->>MCP: MCPApp(name="finance_deep_research")
+    MCP->>MCP: Load mcp_agent.config.yaml
+    
+    Main->>MCP: async with app.run()
+    MCP->>Ctx: Create MCP Context & Logger
+    MCP->>Fetch: Connect to uvx mcp-server-fetch
+    MCP->>FS: Connect to npx filesystem server
+    MCP->>Excel: Connect to uvx excel-mcp-server
+    
+    Note over Ctx,Excel: ⚙️ Server Configuration
+    
+    Ctx->>FS: Configure working directory
+    Main->>Orch: Create DeepOrchestrator
+    Main->>Orch: available_servers=["fetch", "filesystem"]
+    
+    Note over Orch,Excel: 🔍 Stock Analysis Phase
+    
+    Orch->>Fetch: Request financial data for ticker
+    Fetch-->>Orch: Return stock prices, metrics
+    Orch->>Fetch: Request news and events
+    Fetch-->>Orch: Return recent news articles
+    Orch->>FS: Save analysis results
+    FS-->>Orch: Confirm file saved
+    
+    Note over Agent,Excel: 📊 Excel Report Generation
+    
+    Main->>Agent: Create Excel Agent
+    Agent->>Excel: Generate Excel report
+    Excel->>FS: Create .xlsx file
+    FS-->>Excel: File created successfully
+    Excel-->>Agent: Report generation complete
+    Agent-->>Main: Excel analysis complete
+    
+    Note over Main,App: ✅ Results Return
+    
+    Main-->>App: Stock analysis complete
+    App->>App: Process results for portfolio
+    
+    Note over App,Excel: 📋 Summary
+    rect rgb(240, 248, 255)
+        Note over App,Excel: MCP Servers Used:<br/>🌐 Fetch: Web data retrieval<br/>📁 Filesystem: File I/O operations<br/>📊 Excel: Report generation
+    end
+```
