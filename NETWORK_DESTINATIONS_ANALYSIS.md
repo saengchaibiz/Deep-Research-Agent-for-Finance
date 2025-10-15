@@ -16,6 +16,7 @@ openai:
   api_key: "YOUR_OPENAI_API_KEY_HERE"
 ```
 
+
 **🌐 OpenAI Endpoints:**
 - **Primary**: `https://api.openai.com/v1/`
 - **Chat Completions**: `https://api.openai.com/v1/chat/completions`

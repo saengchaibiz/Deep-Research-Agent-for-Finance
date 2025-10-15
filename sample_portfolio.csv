@@ -1,0 +1,11 @@
+Symbol,Company,Shares,Avg_Cost,Current_Price,Target_Weight,Sector,Market_Cap,Dividend_Yield
+AAPL,Apple Inc,125000,150.25,175.30,20.0,Technology,2750000000000,0.44
+MSFT,Microsoft Corp,85000,280.40,420.15,18.0,Technology,3120000000000,0.68
+GOOGL,Alphabet Inc Class A,45000,95.20,140.85,15.0,Technology,1780000000000,0.00
+AMZN,Amazon.com Inc,25000,85.45,180.75,12.0,Consumer Discretionary,1870000000000,0.00
+TSLA,Tesla Inc,35000,180.30,250.45,10.0,Consumer Discretionary,795000000000,0.00
+NVDA,NVIDIA Corp,15000,220.80,875.28,8.0,Technology,2150000000000,0.03
+META,Meta Platforms Inc,18000,125.60,520.19,7.0,Technology,1320000000000,0.00
+JPM,JPMorgan Chase & Co,12000,145.85,210.30,5.0,Financials,615000000000,2.15
+JNJ,Johnson & Johnson,8000,165.20,158.75,3.0,Healthcare,415000000000,2.86
+PG,Procter & Gamble Co,5000,155.40,168.95,2.0,Consumer Staples,395000000000,2.31

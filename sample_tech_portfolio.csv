@@ -1,0 +1,7 @@
+Symbol,Company,Shares,Avg_Cost,Current_Price,Target_Weight,Sector
+AAPL,Apple Inc,50000,145.50,175.30,25.0,Technology
+MSFT,Microsoft Corp,30000,275.20,420.15,22.0,Technology
+GOOGL,Alphabet Inc,20000,98.40,140.85,18.0,Technology
+AMZN,Amazon.com Inc,15000,88.60,180.75,15.0,Consumer Discretionary
+NVDA,NVIDIA Corp,8000,210.30,875.28,12.0,Technology
+META,Meta Platforms Inc,12000,135.80,520.19,8.0,Technology

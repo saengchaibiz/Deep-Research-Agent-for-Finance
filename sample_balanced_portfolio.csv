@@ -1,0 +1,13 @@
+Symbol,Company,Shares,Avg_Cost,Target_Weight,Sector
+SPY,SPDR S&P 500 ETF,50000,420.50,15.0,ETF
+QQQ,Invesco QQQ Trust,25000,380.75,10.0,ETF
+VTI,Vanguard Total Stock Market ETF,30000,245.30,12.0,ETF
+AAPL,Apple Inc,15000,150.25,8.0,Technology
+MSFT,Microsoft Corp,12000,280.40,7.0,Technology
+GOOGL,Alphabet Inc,8000,95.20,6.0,Technology
+JNJ,Johnson & Johnson,20000,165.20,10.0,Healthcare
+PG,Procter & Gamble Co,18000,155.40,8.0,Consumer Staples
+JPM,JPMorgan Chase & Co,15000,145.85,7.0,Financials
+BRK-B,Berkshire Hathaway Inc Class B,10000,335.60,6.0,Financials
+KO,Coca-Cola Co,25000,58.95,5.0,Consumer Staples
+PFE,Pfizer Inc,30000,35.40,6.0,Healthcare
